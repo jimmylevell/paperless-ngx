@@ -20,6 +20,14 @@ Store the secret of the admin user in docker secret
 printf paperlesspassword | docker secret create paperless_password -
 ```
 
+Create the secret key once, before the first deployment. Paperless does not start without it.
+Changing it later signs out all users.
+```
+openssl rand -base64 48 | tr -d '\n' | docker secret create paperless_secret_key -
+```
+
+Do not set ENV_SECRETS_DEBUG in production, it prints all expanded secrets to the container log.
+
 # Deployment
 ## General
 Service: paperless

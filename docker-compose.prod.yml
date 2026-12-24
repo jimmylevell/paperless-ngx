@@ -29,6 +29,7 @@ services:
     secrets:
       - paperless_dbpassword
       - paperless_dbuser
+      - paperless_secret_key
     environment:
       COMPOSE_PROJECT_NAME: paperless
       PAPERLESS_REDIS: redis://broker:6379
@@ -36,7 +37,7 @@ services:
       PAPERLESS_DBNAME: paperless-ngx
       PAPERLESS_DBUSER: DOCKER-SECRET->paperless_dbuser
       PAPERLESS_DBPASS: DOCKER-SECRET->paperless_dbpassword
-      ENV_SECRETS_DEBUG: 1
+      PAPERLESS_SECRET_KEY: DOCKER-SECRET->paperless_secret_key
       PAPERLESS_URL: https://paperless.app.levell.ch
       PAPERLESS_CSRF_TRUSTED_ORIGINS: https://*.app.levell.ch
       PAPERLESS_CORS_ALLOWED_HOSTS: https://paperless.app.levell.ch
@@ -73,4 +74,6 @@ secrets:
   paperless_dbuser:
     external: true
   paperless_dbpassword:
+    external: true
+  paperless_secret_key:
     external: true
